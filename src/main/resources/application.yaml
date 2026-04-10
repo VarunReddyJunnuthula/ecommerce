@@ -1,4 +1,7 @@
 spring:
+  application:
+    name: ecommerce-backend
+
   datasource:
     url: jdbc:postgresql://localhost:5432/ecommerce_db
     username: postgres
@@ -7,11 +10,24 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: update           # Good for development
     show-sql: true
+    format-sql: true
     open-in-view: false
+
+    # Better SQL logging (optional but very helpful)
     properties:
       hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        # This makes SQL logs more readable
         format_sql: true
+
+  # Optional: Increase logging for debugging
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.orm.jpa: DEBUG
+
 server:
   port: 8080
